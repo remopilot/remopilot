@@ -2,11 +2,11 @@
 set -eu
 
 # Bootstrap installer for the public RemoPilot macOS release.
-# It verifies the release checksum and runs the installer in the DMG.
-# Older releases that only published archives remain installable.
+# It verifies the release checksum and runs the compatibility archive installer.
+# For the graphical installation, download the signed DMG from the release.
 
 REPO="remopilot/remopilot"
-VERSION="1.0.26"
+VERSION="1.4.9"
 
 DRY_RUN=0
 case "${1:-}" in
@@ -45,14 +45,7 @@ BASE="https://github.com/${REPO}/releases/download/v${VERSION}"
 STEM="remopilot-${VERSION}-${TARGET}"
 TMPDIR_ROOT="${TMPDIR:-/tmp}"
 TMP="$(mktemp -d "${TMPDIR_ROOT%/}/remopilot-install.XXXXXX")"
-MOUNTED=0
 cleanup() {
-  if [ "$MOUNTED" -eq 1 ]; then
-    if ! hdiutil detach "$TMP/volume" >/dev/null; then
-      echo "Could not detach $TMP/volume; preserving the temporary directory." >&2
-      return
-    fi
-  fi
   rm -rf "$TMP"
 }
 trap cleanup EXIT
@@ -60,15 +53,7 @@ trap 'exit 130' INT
 trap 'exit 143' TERM
 
 curl -fL --retry 3 --retry-delay 2 -o "${TMP}/SHA256SUMS" "${BASE}/SHA256SUMS"
-DMG_COUNT=$(awk -v name="${STEM}.dmg" '$2 == name { found++ } END { print found + 0 }' "$TMP/SHA256SUMS")
-if [ "$DMG_COUNT" -gt 1 ]; then
-  echo "Duplicate checksum entries for ${STEM}.dmg." >&2
-  exit 1
-elif [ "$DMG_COUNT" -eq 1 ]; then
-  PACKAGE="${STEM}.dmg"
-else
-  PACKAGE="${STEM}.tar.gz"
-fi
+PACKAGE="${STEM}.tar.gz"
 echo "Downloading ${PACKAGE}..."
 curl -fL --retry 3 --retry-delay 2 -o "${TMP}/${PACKAGE}" "${BASE}/${PACKAGE}"
 
@@ -84,20 +69,8 @@ if [ "$DRY_RUN" -eq 1 ]; then
 fi
 
 echo "Installing RemoPilot ${VERSION} (${TARGET})..."
-case "$PACKAGE" in
-  *.dmg)
-    codesign --verify --strict "$TMP/$PACKAGE"
-    spctl --assess --type open --context context:primary-signature "$TMP/$PACKAGE"
-    mkdir "$TMP/volume"
-    hdiutil attach -readonly -nobrowse -noautoopen -mountpoint "$TMP/volume" "$TMP/$PACKAGE" >/dev/null
-    MOUNTED=1
-    SOURCE="$TMP/volume"
-    ;;
-  *)
-    tar -xzf "$TMP/$PACKAGE" -C "$TMP"
-    SOURCE="$TMP"
-    ;;
-esac
+tar -xzf "$TMP/$PACKAGE" -C "$TMP"
+SOURCE="$TMP"
 (
   cd "$SOURCE"
   sh ./install.sh

@@ -8,7 +8,7 @@ RemoPilot connects ChatGPT and Codex to computers you pair yourself. From one co
 
 <p align="center">
   <a href="https://remopilot.com"><strong>Website</strong></a> ·
-  <a href="https://github.com/remopilot/remopilot/releases/tag/v1.0.26">Latest release</a> ·
+  <a href="https://github.com/remopilot/remopilot/releases/tag/v1.4.9">Latest release</a> ·
   <a href="docs/INSTALLATION.md">Install</a> ·
   <a href="docs/HOMEBREW.md">Homebrew</a>
 </p>
@@ -26,18 +26,18 @@ It does **not** contain product source code, build scripts, release credentials,
 
 ## Current release
 
-Version `1.0.26` provides macOS packages for:
+Version `1.4.9` provides macOS packages for:
 
 | Target | Machine | Package |
 |---|---|---|
-| `darwin-arm64` | Apple Silicon Mac | `remopilot-1.0.26-darwin-arm64.tar.gz` |
-| `darwin-x64` | Intel Mac | `remopilot-1.0.26-darwin-x64.tar.gz` |
+| `darwin-arm64` | Apple Silicon Mac | `remopilot-1.4.9-darwin-arm64.dmg` |
+| `darwin-x64` | Intel Mac | `remopilot-1.4.9-darwin-x64.dmg` |
 
 Other platforms are not part of this release. Do not install a package for another platform or reuse an older archive for this version.
 
 The Intel package has not yet been fully verified on a physical Intel Mac. Check browser pairing, background-service permissions and cold-start behavior on the target machine before relying on it.
 
-This release introduces the coordinated-wings brand icon and a console-style Mac launcher with in-app pairing, bounded pairing codes and refreshed permission and capability controls. See the [1.0.26 release notes](docs/RELEASE-NOTES-1.0.26.md).
+The DMG is signed and notarized; drag RemoPilot to Applications to install it. The matching signed archives support Homebrew and CLI activation.
 
 ## Requirements
 
@@ -64,27 +64,11 @@ On a new machine, `setup` starts browser pairing and lets you approve only the d
 
 ## Install from a downloaded package
 
-New macOS releases are prepared as signed, notarized DMG disk images. Open the
-image for your Mac and double-click `Install RemoPilot.command`, then follow the
-Terminal prompts. Verify the downloaded file against the release's
-`SHA256SUMS` before opening it. Availability depends on the actual release;
-the GitHub `1.0.26` release below predates DMG distribution.
-
-For GitHub `1.0.26`, download the archive matching the Mac and `SHA256SUMS`
-from the versioned Release, then verify and install:
-
-```sh
-grep '  remopilot-1.0.26-darwin-arm64.tar.gz$' SHA256SUMS | shasum -a 256 -c -
-tar -xzf remopilot-1.0.26-darwin-arm64.tar.gz
-sh install.sh
-remopilot setup
-```
-
-Use the `x64` archive on an Intel Mac. The installer verifies the publisher signature and package layout before changing the managed installation. It does not overwrite an unrelated App, follow package symlinks or accept a package for another target.
+Download the signed DMG for your Mac and `SHA256SUMS` from the [1.4.9 release](https://github.com/remopilot/remopilot/releases/tag/v1.4.9). Verify the matching checksum, open the image and drag RemoPilot to Applications. On first launch, follow the app's setup and pairing instructions.
 
 ### Bootstrap script
 
-The repository also provides a small bootstrap script that selects the matching DMG when published, verifies `SHA256SUMS` and runs the package installer. It uses the archive for older releases without a DMG:
+The bootstrap script selects the matching compatibility archive, verifies its checksum and runs its installer. Review it before running:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/remopilot/remopilot/main/install.sh -o install.sh
@@ -92,7 +76,7 @@ less install.sh
 sh install.sh
 ```
 
-Review the script before running it. It downloads the release package and does not build from source. To verify the download and checksum without installing, run `sh install.sh --dry-run`.
+Run `sh install.sh --dry-run` to verify the downloaded archive without installing it.
 
 ## Upgrade
 
@@ -169,7 +153,7 @@ Installing either plugin does not install the runtime: pair a computer first, th
 - [Installation and verification](docs/INSTALLATION.md)
 - [Homebrew guide](docs/HOMEBREW.md)
 - [1.4.0 MCP tool catalog and schemas](docs/MCP-TOOLS-1.4.0.md)
-- [Release notes](docs/RELEASE-NOTES-1.0.26.md)
+- [Release notes](docs/RELEASE-NOTES-1.4.9.md)
 
 ## License
 

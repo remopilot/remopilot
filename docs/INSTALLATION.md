@@ -2,24 +2,14 @@
 
 ## Availability
 
-Version `1.0.26` provides macOS packages for Apple Silicon and Intel Macs. Other platforms are not part of this release.
-
-Install only the archive for the Mac you are using. Never paste a GitHub token, pairing code, private key or other credential into these instructions, chat or an issue.
-
-## Supported packages
-
-New macOS releases are prepared as signed, notarized DMG images. The table
-below describes the published GitHub `1.0.26` release, which predates that
-change; no DMG or checksum is implied for an existing release.
+Version `1.4.9` provides signed, notarized macOS DMGs for Apple Silicon and Intel Macs. Other platforms are not part of this release.
 
 | Package | Machine |
 |---|---|
-| `remopilot-1.0.26-darwin-arm64.tar.gz` | Apple Silicon Mac |
-| `remopilot-1.0.26-darwin-x64.tar.gz` | Intel Mac |
+| `remopilot-1.4.9-darwin-arm64.dmg` | Apple Silicon Mac |
+| `remopilot-1.4.9-darwin-x64.dmg` | Intel Mac |
 
-Both archives are Developer ID signed and notarized. The Apple Silicon package is signed, notarized and tested for installation and CLI startup. The Intel package has not yet been fully verified on a physical Intel Mac; check pairing, background-service access and cold-start behavior on the target machine.
-
-Native app control requires macOS 14 or later, a usable desktop session and the system permissions you choose to grant.
+The Apple Silicon app was installed and launched locally. Installation and operation on a physical Intel Mac have not been verified. Native app control requires macOS 14 or later, a usable desktop session and the system permissions you choose to grant.
 
 ## Install with Homebrew
 
@@ -36,32 +26,11 @@ If Homebrew is not installed, follow its [official installation guide](https://d
 
 ## Install from a DMG
 
-When the selected release includes a DMG for your Mac, download it and
-`SHA256SUMS` from that same release. Compare the DMG's SHA-256 with its matching
-line, open the image, and double-click `Install RemoPilot.command`. Follow the
-Terminal prompts to complete installation and pairing. The image contains the
-managed installer; it is not a drag-to-Applications installation.
-
-## Install the published 1.0.26 archive
-
-1. Download `remopilot-1.0.26-darwin-arm64.tar.gz` or `remopilot-1.0.26-darwin-x64.tar.gz` from the versioned Release.
-2. Download `SHA256SUMS` from the same Release.
-3. Verify and install:
-
-```sh
-grep '  remopilot-1.0.26-darwin-arm64.tar.gz$' SHA256SUMS | shasum -a 256 -c -
-tar -xzf remopilot-1.0.26-darwin-arm64.tar.gz
-sh install.sh
-remopilot setup
-```
-
-Use the `x64` archive on an Intel Mac. The archive contains the signed CLI, the desktop helper, the native `RemoPilot.app`, the embedded Skills, manifests, publisher-signature data, dependency notices and the relinking material required by the bundled runtime license.
-
-The installer verifies the publisher signature and the package layout before writing the managed installation. It does not overwrite an unrelated App, follow package symlinks or accept a package for another target. Existing configuration, pairing and permissions are retained.
+Download the matching DMG and `SHA256SUMS` from the [1.4.9 release](https://github.com/remopilot/remopilot/releases/tag/v1.4.9). Verify its checksum, open the image and drag RemoPilot to Applications. Launch the app and follow its setup instructions. Use the Intel image on an Intel Mac.
 
 ### Bootstrap script
 
-The repository provides a bootstrap script for the same archive flow:
+For the command-line installation path, the bootstrap script detects the Mac architecture, downloads the matching compatibility archive and `SHA256SUMS`, verifies the checksum and runs the archive installer. Review it before running:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/remopilot/remopilot/main/install.sh -o install.sh
@@ -69,7 +38,7 @@ less install.sh
 sh install.sh
 ```
 
-It detects `arm64` or `x86_64`, downloads `SHA256SUMS` and selects the matching DMG if the release lists one; otherwise it uses the older archive. It verifies the checksum and, for a DMG, checks the image signature and Gatekeeper assessment before mounting it read-only and running its installer. Use `sh install.sh --dry-run` to stop after checksum verification without mounting or installing. Review the script before running it. It does not compile the product or require a source checkout.
+Use `sh install.sh --dry-run` to verify the archive without installing it.
 
 ## Pairing and permissions
 
@@ -116,10 +85,10 @@ remopilot homebrew --action install --config /absolute/work/.remopilot/agent/con
 
 ## Downloads and integrity
 
-The versioned `v1.0.26` Release contains the two macOS archives and `SHA256SUMS`. Select the archive matching the Mac architecture and compare its SHA-256 with the corresponding line:
+The versioned `v1.4.9` release contains the two macOS DMGs, compatibility archives and `SHA256SUMS`. Verify the matching file, for example:
 
 ```sh
-shasum -a 256 remopilot-1.0.26-darwin-arm64.tar.gz
+grep '  remopilot-1.4.9-darwin-arm64.dmg$' SHA256SUMS | shasum -a 256 -c -
 ```
 
 Published version archives are not replaced. If a package is wrong, a new version is prepared with new checksums. The release feed, the cloud service, the machine agent and the home plugin are separate release surfaces; publishing this repository does not update an installed service.
