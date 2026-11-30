@@ -8,7 +8,7 @@ RemoPilot connects ChatGPT and Codex to computers you pair yourself. From one co
 
 <p align="center">
   <a href="https://remopilot.com"><strong>Website</strong></a> ·
-  <a href="https://github.com/remopilot/remopilot/releases/tag/v1.4.10">Latest release</a> ·
+  <a href="https://github.com/remopilot/remopilot/releases/tag/v1.4.11">Latest release</a> ·
   <a href="docs/INSTALLATION.md">Install</a> ·
   <a href="docs/HOMEBREW.md">Homebrew</a>
 </p>
@@ -26,12 +26,12 @@ It does **not** contain product source code, build scripts, release credentials,
 
 ## Current release
 
-Version `1.4.10` provides macOS packages for:
+Version `1.4.11` provides macOS packages for:
 
 | Target | Machine | Package |
 |---|---|---|
-| `darwin-arm64` | Apple Silicon Mac | `remopilot-1.4.10-darwin-arm64.dmg` |
-| `darwin-x64` | Intel Mac | `remopilot-1.4.10-darwin-x64.dmg` |
+| `darwin-arm64` | Apple Silicon Mac | `remopilot-1.4.11-darwin-arm64.dmg` |
+| `darwin-x64` | Intel Mac | `remopilot-1.4.11-darwin-x64.dmg` |
 
 Other platforms are not part of this release. Do not install a package for another platform or reuse an older archive for this version.
 
@@ -64,7 +64,7 @@ On a new machine, `setup` starts browser pairing and lets you approve only the d
 
 ## Install from a downloaded package
 
-Download the signed DMG for your Mac and `SHA256SUMS` from the [1.4.10 release](https://github.com/remopilot/remopilot/releases/tag/v1.4.10). Verify the matching checksum, open the image and drag RemoPilot to Applications. On first launch, follow the app's setup and pairing instructions.
+Download the signed DMG for your Mac and `SHA256SUMS` from the [1.4.11 release](https://github.com/remopilot/remopilot/releases/tag/v1.4.11). Verify the matching checksum, open the image and drag RemoPilot to Applications. On first launch, follow the app's setup and pairing instructions.
 
 ### Bootstrap script
 
@@ -153,7 +153,7 @@ Installing either plugin does not install the runtime: pair a computer first, th
 - [Installation and verification](docs/INSTALLATION.md)
 - [Homebrew guide](docs/HOMEBREW.md)
 - [1.4.0 MCP tool catalog and schemas](docs/MCP-TOOLS-1.4.0.md)
-- [Release notes](docs/RELEASE-NOTES-1.4.10.md)
+- [Release notes](docs/RELEASE-NOTES-1.4.11.md)
 
 ## License
 

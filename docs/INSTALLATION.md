@@ -2,12 +2,12 @@
 
 ## Availability
 
-Version `1.4.10` provides signed, notarized macOS DMGs for Apple Silicon and Intel Macs. Other platforms are not part of this release.
+Version `1.4.11` provides signed, notarized macOS DMGs for Apple Silicon and Intel Macs. Other platforms are not part of this release.
 
 | Package | Machine |
 |---|---|
-| `remopilot-1.4.10-darwin-arm64.dmg` | Apple Silicon Mac |
-| `remopilot-1.4.10-darwin-x64.dmg` | Intel Mac |
+| `remopilot-1.4.11-darwin-arm64.dmg` | Apple Silicon Mac |
+| `remopilot-1.4.11-darwin-x64.dmg` | Intel Mac |
 
 The Apple Silicon app was installed and launched locally. Installation and operation on a physical Intel Mac have not been verified. Native app control requires macOS 14 or later, a usable desktop session and the system permissions you choose to grant.
 
@@ -26,7 +26,7 @@ If Homebrew is not installed, follow its [official installation guide](https://d
 
 ## Install from a DMG
 
-Download the matching DMG and `SHA256SUMS` from the [1.4.10 release](https://github.com/remopilot/remopilot/releases/tag/v1.4.10). Verify its checksum, open the image and drag RemoPilot to Applications. Launch the app and follow its setup instructions. Use the Intel image on an Intel Mac.
+Download the matching DMG and `SHA256SUMS` from the [1.4.11 release](https://github.com/remopilot/remopilot/releases/tag/v1.4.11). Verify its checksum, open the image and drag RemoPilot to Applications. Launch the app and follow its setup instructions. Use the Intel image on an Intel Mac.
 
 ### Bootstrap script
 
@@ -85,10 +85,10 @@ remopilot homebrew --action install --config /absolute/work/.remopilot/agent/con
 
 ## Downloads and integrity
 
-The versioned `v1.4.10` release contains the two macOS DMGs, compatibility archives and `SHA256SUMS`. Verify the matching file, for example:
+The versioned `v1.4.11` release contains the two macOS DMGs, compatibility archives and `SHA256SUMS`. Verify the matching file, for example:
 
 ```sh
-grep '  remopilot-1.4.10-darwin-arm64.dmg$' SHA256SUMS | shasum -a 256 -c -
+grep '  remopilot-1.4.11-darwin-arm64.dmg$' SHA256SUMS | shasum -a 256 -c -
 ```
 
 Published version archives are not replaced. If a package is wrong, a new version is prepared with new checksums. The release feed, the cloud service, the machine agent and the home plugin are separate release surfaces; publishing this repository does not update an installed service.
