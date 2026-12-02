@@ -15,4 +15,4 @@ This reference describes the separate managed `device_run` build workflow. For i
 - For remote screenshots, use the returned artifactId/download capability. A remote path is not a client-local path. Display a local absolute path only after confirming the execution machine is the current host and the file exists. Download into an explicit delivery directory before sending; an inaccessible path is not image delivery.
 - Record device model, OS version, and mock/real backend mode. Do not claim unverified interactions or backend checks passed.
 
-See [targeted observation](../../computer-app/references/targeted-observation.md) for image budgets, compressed copies, and artifact delivery. Device images are visual evidence only; device_run provides no screenshot-coordinate interaction. Do not apply app entity input parameters to device tools.
+See [targeted observation](shared/computer-app/references/targeted-observation.md) for image budgets, compressed copies, and artifact delivery. Device images are visual evidence only; device_run provides no screenshot-coordinate interaction. Do not apply app entity input parameters to device tools.

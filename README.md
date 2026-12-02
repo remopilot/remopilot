@@ -120,30 +120,37 @@ Skills require an authenticated RemoPilot connection and a paired machine. Downl
 
 ## Plugin bundles
 
-This repository carries the `1.4.0` plugin bundles. This is a breaking MCP contract update: the matching cloud service must expose `task_query`, `task_update`, and `target_select`. Updating this repository does not deploy the cloud service or update paired computers.
+The portable plugin is at version `1.4.19`, and the Claude plugin is at version `1.4.0`. Both require a RemoPilot service that exposes `task_query`, `task_update`, and `target_select`. Updating the plugin and updating the runtime are separate steps.
 
-Each host keeps its own sibling folder, because manifests, connection files and skill packaging differ by host. Both bundles below use product version `1.4.0` and are distributed separately from the machine runtime above. Neither contains hooks, executable files, credentials or product source; skill bodies ship inside each folder, so installing a plugin does not download behavioral instructions.
+Each bundle includes its skill instructions and references for local use.
 
 ### Claude plugin
 
 [`claude-plugin/`](claude-plugin/README.md) is the Claude Code plugin bundle for Anthropic's plugin directory. It contains its own manifest, the remote MCP connection to `https://app.remopilot.com/claude/mcp`, six skills with their reference documents, a README, and license files.
 
-### Codex and ChatGPT plugin
+### Codex, ChatGPT, and GitHub Copilot CLI plugin
 
-[`codex-plugin/`](codex-plugin/README.md) is the Codex and ChatGPT plugin bundle in the portable Agent Plugins 1.0 layout: a root `plugin.json`, `mcp.json` for the remote server at `https://app.remopilot.com/chatgpt/mcp`, six skills with their reference documents, a README, and license files. OpenAI presentation metadata lives under `extensions.com.openai`.
+[`codex-plugin/`](codex-plugin/README.md) is the shared plugin bundle for Codex, ChatGPT, and GitHub Copilot CLI in the portable Agent Plugins 1.0 layout: a root `plugin.json`, `mcp.json` for the remote server at `https://app.remopilot.com/chatgpt/mcp`, six skills with their reference documents, a README, and license files. OpenAI presentation metadata lives under `extensions.com.openai`.
 
-The catalog for the Codex CLI and the ChatGPT desktop app is [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json), which points at `./codex-plugin`:
+Codex CLI and the ChatGPT desktop app use the [Codex catalog](.agents/plugins/marketplace.json).
 
 ```sh
 codex plugin marketplace add remopilot/remopilot
 codex plugin add remopilot@remopilot
 ```
 
-Installing either plugin does not install the runtime: pair a computer first, then complete the plugin's OAuth sign-in. Selecting a project does not install its dependencies; follow that project's setup instructions on the selected computer.
+GitHub Copilot CLI uses the [Copilot catalog](.github/plugin/marketplace.json).
+
+```sh
+copilot plugin marketplace add remopilot/remopilot
+copilot plugin install remopilot@remopilot
+```
+
+Install the RemoPilot runtime separately, pair a computer, and complete OAuth sign-in from your client. Follow your project's setup instructions on the selected computer to install any project dependencies.
 
 ## Privacy and security
 
-- This repository contains only user-facing Skills, their referenced instructions, the Claude and Codex plugin bundles, the Homebrew Formula and installation documentation.
+- This repository contains only user-facing Skills, their referenced instructions, the Claude and portable plugin bundles, the Homebrew Formula and installation documentation.
 - Installation archives contain signed programs, embedded Skills, dependency notices and relinking material. Relinking material may include readable minified application implementation and dependencies; consult each release’s contents. The original private source tree, release credentials and machine data are not part of this repository.
 - The official cloud service, the machine agent, the home plugin and this repository are separate release surfaces. Updating one does not automatically update the others.
 - Keep credentials in the machine's private configuration. Never paste access tokens, pairing codes or private keys into chat, documentation or issue reports.

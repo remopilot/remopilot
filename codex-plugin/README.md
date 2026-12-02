@@ -1,6 +1,6 @@
-# RemoPilot for Codex
+# RemoPilot for Codex and GitHub Copilot CLI
 
-RemoPilot connects Codex and ChatGPT to computers you pair yourself. From one conversation you can work with an authorized project or machine, run its existing tools, follow long-running background work, recover the original request after a disconnect, and operate supported macOS applications in an owned background instance. It is built for people who keep work on more than one computer: servers, build machines, a work laptop or a spare Mac.
+RemoPilot connects Codex, ChatGPT, and GitHub Copilot CLI to computers you pair yourself. From one conversation you can work with an authorized project or machine, run its existing tools, follow long-running background work, recover the original request after a disconnect, and operate supported applications in a dedicated background instance. It is built for people who keep work on more than one computer: servers, build machines, a work laptop or a spare Mac.
 
 ## What you can ask
 
@@ -25,9 +25,16 @@ The bundle contains no hooks, no local executables, no background daemons, no bu
 
 ## Install
 
-**MCP contract:** Version `1.4.0` requires a service connection that exposes `task_query`, `task_update`, and `target_select`. Updating this GitHub repository does not deploy the service. The connected server’s actual tool catalog remains authoritative.
+### GitHub Copilot CLI
 
-Add the marketplace from this repository, then install the plugin:
+```sh
+copilot plugin marketplace add remopilot/remopilot
+copilot plugin install remopilot@remopilot
+```
+
+Start a new Copilot CLI session and use `/mcp auth remopilot` if the server needs authorization. To check the connection after signing in, ask Copilot to list your paired computers.
+
+### Codex
 
 ```sh
 codex plugin marketplace add remopilot/remopilot
@@ -36,11 +43,11 @@ codex plugin add remopilot@remopilot
 
 Start a new session after installing so its skills and tools are loaded. In the Codex CLI you can also open `/plugins` and install from the `remopilot` marketplace there.
 
-Before using the tools:
+### Account and computer setup
 
 1. Create an account at <https://app.remopilot.com>.
 2. Install the RemoPilot runtime on each computer you want to use, then pair it from the browser. Pairing requires you to type the six-digit code shown on that computer; the plugin never enters or approves it.
-3. Choose the RemoPilot connector in Codex and complete the OAuth sign-in when prompted.
+3. Complete RemoPilot OAuth sign-in from your client.
 
 Availability depends on the selected computer, its operating system, its installed tools, and the permissions you grant. This plugin supplies connection and workflow guidance; it does not install the runtime.
 

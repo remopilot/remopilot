@@ -1,0 +1,16 @@
+{
+  "name": "remopilot",
+  "owner": {
+    "name": "RemoPilot"
+  },
+  "metadata": {
+    "description": "Work on your paired computers from GitHub Copilot CLI."
+  },
+  "plugins": [
+    {
+      "name": "remopilot",
+      "description": "Use one conversation to operate one selected paired computer (1:1), or coordinate tasks across several (1:many). Inspect and edit project files, run commands, track background jobs and recover original results using each computer’s available capabilities.",
+      "source": "./codex-plugin"
+    }
+  ]
+}
