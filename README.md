@@ -142,7 +142,7 @@ codex plugin add remopilot@remopilot
 GitHub Copilot CLI uses the [Copilot catalog](.github/plugin/marketplace.json).
 
 ```sh
-copilot plugin marketplace add remopilot/remopilot
+copilot plugin marketplace add remopilot/remopilot#copilot-v1.4.19
 copilot plugin install remopilot@remopilot
 ```
 

@@ -28,7 +28,7 @@ The bundle contains no hooks, no local executables, no background daemons, no bu
 ### GitHub Copilot CLI
 
 ```sh
-copilot plugin marketplace add remopilot/remopilot
+copilot plugin marketplace add remopilot/remopilot#copilot-v1.4.19
 copilot plugin install remopilot@remopilot
 ```
 
