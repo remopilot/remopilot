@@ -6,7 +6,7 @@ set -eu
 # For the graphical installation, download the signed DMG from the release.
 
 REPO="remopilot/remopilot"
-VERSION="1.4.25"
+VERSION="1.4.26"
 
 DRY_RUN=0
 case "${1:-}" in
