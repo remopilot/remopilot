@@ -7,7 +7,7 @@ The Formula in `Formula/remopilot.rb` selects the compatible macOS archive for t
 | Apple Silicon | `darwin-arm64` |
 | Intel | `darwin-x64` |
 
-Version `1.4.37` provides macOS packages only.
+Version `1.4.38` provides macOS packages only.
 
 ## Install
 
@@ -38,7 +38,7 @@ macOS managed services use a direct update. Running tasks and gateway sessions a
 
 ## DMG download
 
-Download the matching 1.4.37 DMG, verify `SHA256SUMS`, open the image and drag RemoPilot to Applications. See [installation and verification](INSTALLATION.md).
+Download the matching 1.4.38 DMG, verify `SHA256SUMS`, open the image and drag RemoPilot to Applications. See [installation and verification](INSTALLATION.md).
 
 ## Scope
 
