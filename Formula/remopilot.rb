@@ -3,18 +3,18 @@ require "shellwords"
 class Remopilot < Formula
   desc "Remote project gateway and paired machine agent"
   homepage "https://remopilot.com"
-  version '1.4.40'
+  version '1.4.41'
   license :cannot_represent
   skip_clean "libexec"
 
   on_macos do
     on_arm do
-      url 'https://github.com/remopilot/remopilot/releases/download/v1.4.40/remopilot-1.4.40-darwin-arm64.tar.gz'
-      sha256 '04c115fac8550b628537d8998f3093a5b6916a0c6cdf36347146bbcdfe76c4d1'
+      url 'https://github.com/remopilot/remopilot/releases/download/v1.4.41/remopilot-1.4.41-darwin-arm64.tar.gz'
+      sha256 '73bfc2f34867066d3306cf24d9aaeab6dec7945e7bf667cee1d6ff8e5ab258ff'
     end
     on_intel do
-      url 'https://github.com/remopilot/remopilot/releases/download/v1.4.40/remopilot-1.4.40-darwin-x64.tar.gz'
-      sha256 'd4098473c18d0c54f5ad508eb02fa7a01effd8d4cd01d5a55ceadb635ffed44b'
+      url 'https://github.com/remopilot/remopilot/releases/download/v1.4.41/remopilot-1.4.41-darwin-x64.tar.gz'
+      sha256 '570361ff05054973e72d31f79458d46b7f96b57b854465be3dd2614182ac0598'
     end
   end
 
